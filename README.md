@@ -1,9 +1,11 @@
 # band-hero-hub
 
+ESP32-C6 hub firmware with C++ and Zig implementations.
+
 The mode (GPIO 20) and reset (GPIO 19) buttons each have a 200 ms debounce
 window: the first interrupt acts immediately, and further interrupts from that
 button are ignored during the window. Debounce state persists across mode changes.
-Adjust `BUTTON_DEBOUNCE_MS` in `include/utils.hpp` and `main/Zig/src/Util.zig`
+Adjust `BUTTON_DEBOUNCE_MS` in `include/Utils.hpp` and `main/Zig/src/Util.zig`
 to change the delay in both implementations. Timing uses unsigned 32-bit FreeRTOS
 ticks with wraparound-safe subtraction; interrupt handlers do not sleep.
 
@@ -36,3 +38,21 @@ Flash the firmware and open the serial log:
 ```sh
 idf.py flash monitor
 ```
+
+## Source layout
+
+The C++ implementation uses `include/Config.hpp`, `Hub.hpp`, `Oled.hpp`,
+`Queue.hpp`, and `Utils.hpp`, with implementations in `main/`. Header filenames
+are case-sensitive. The Zig implementation lives under `main/Zig/` and calls
+ESP-IDF through `main/zig_headers.c`.
+
+## C++ namespace convention
+
+Qualify symbols defined in another file, even when they belong to the current
+namespace: `bh::` for project symbols, `std::` for the standard library, and
+`::` for APIs and types in the global namespace. Keep same-file names
+unqualified when lookup permits; avoid `using namespace` directives.
+
+Retain required class and enum scopes, such as `Hub::loop()` and
+`State::WorkingUSB`. Macros have no namespace and stay unqualified, including
+`ESP_ERROR_CHECK`, `pdMS_TO_TICKS`, and `stdout`.
