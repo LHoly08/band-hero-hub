@@ -6,11 +6,11 @@
 #include <ranges>
 #include <vector>
 
-#include "config.hpp"
+#include "Config.hpp"
+#include "Hub.hpp"
 #include "esp_event.h"
 #include "esp_mac.h"
 #include "esp_netif.h"
-#include "hub.hpp"
 #include "nvs_flash.h"
 
 #include "freertos/FreeRTOS.h"
@@ -19,9 +19,9 @@
 
 extern "C" void app_main() {
 
-  ESP_ERROR_CHECK(nvs_flash_init());
-  ESP_ERROR_CHECK(esp_netif_init());
-  ESP_ERROR_CHECK(esp_event_loop_create_default());
+  ESP_ERROR_CHECK(::nvs_flash_init());
+  ESP_ERROR_CHECK(::esp_netif_init());
+  ESP_ERROR_CHECK(::esp_event_loop_create_default());
 
   bh::AtomicState state{bh::State::WorkingUSB};
 
@@ -30,7 +30,7 @@ extern "C" void app_main() {
   vTaskDelay(pdMS_TO_TICKS(1000));
   {
     std::array<std::uint8_t, 6> mac{};
-    ESP_ERROR_CHECK(esp_read_mac(mac.data(), ESP_MAC_WIFI_STA));
+    ESP_ERROR_CHECK(::esp_read_mac(mac.data(), ::ESP_MAC_WIFI_STA));
 
     std::array<std::uint8_t, 18> hex;
 

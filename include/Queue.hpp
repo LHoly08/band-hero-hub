@@ -35,7 +35,7 @@ public:
   template <Type type = Type::NORMAL> bool push(T item) noexcept;
 
 private:
-  QueueHandle_t m_queue;
+  ::QueueHandle_t m_queue;
 };
 
 template <typename T, std::size_t S>
@@ -57,9 +57,9 @@ bool Queue<T, S>::pop(T *outItem) noexcept {
   if constexpr (type == Type::NORMAL) {
     return (xQueueReceive(m_queue, outItem, pdMS_TO_TICKS(10)) == pdTRUE);
   } else {
-    BaseType_t success = pdFALSE;
+    ::BaseType_t success = pdFALSE;
 
-    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    ::BaseType_t xHigherPriorityTaskWoken = pdFALSE;
     success = xQueueReceiveFromISR(m_queue, outItem, &xHigherPriorityTaskWoken);
     if (xHigherPriorityTaskWoken == pdTRUE) {
       portYIELD_FROM_ISR();
@@ -71,13 +71,13 @@ bool Queue<T, S>::pop(T *outItem) noexcept {
 template <typename T, std::size_t S>
 template <Type type>
 bool Queue<T, S>::push(T item) noexcept {
-  BaseType_t success = pdFALSE;
+  ::BaseType_t success = pdFALSE;
 
   if constexpr (type == Type::NORMAL) {
     success = xQueueSendToBack(m_queue, static_cast<const void *>(&item),
-                               static_cast<TickType_t>(0));
+                               static_cast<::TickType_t>(0));
   } else {
-    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    ::BaseType_t xHigherPriorityTaskWoken = pdFALSE;
     success = xQueueSendToBackFromISR(m_queue, static_cast<const void *>(&item),
                                       &xHigherPriorityTaskWoken);
     if (xHigherPriorityTaskWoken == pdTRUE) {
