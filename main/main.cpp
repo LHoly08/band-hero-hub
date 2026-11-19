@@ -28,29 +28,6 @@ extern "C" void app_main() {
   bh::MAC instrumentMacs{};
 
   vTaskDelay(pdMS_TO_TICKS(1000));
-  {
-    std::array<std::uint8_t, 6> mac{};
-    ESP_ERROR_CHECK(::esp_read_mac(mac.data(), ::ESP_MAC_WIFI_STA));
-
-    std::array<std::uint8_t, 18> hex;
-
-    hex.fill(':');
-    hex.back() = '\n';
-
-    auto hexDigit = [](std::uint8_t value) -> std::uint8_t {
-      return "0123456789ABCDEF"[value & 0xF];
-    };
-
-    for (std::uint8_t i{}; i < mac.size(); ++i) {
-      hex[i * 3] = hexDigit(mac[i] >> 4);
-      hex[i * 3 + 1] = hexDigit(mac[i]);
-    }
-
-    std::fwrite("MAC: ", 1, 5, stdout);
-    std::fwrite(hex.data(), 1, hex.size(), stdout);
-    std::fflush(stdout);
-  }
-  vTaskDelay(pdMS_TO_TICKS(1000));
 
 infinite_loop: {
   switch (state.load(std::memory_order_relaxed)) {
