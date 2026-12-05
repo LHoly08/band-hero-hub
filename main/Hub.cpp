@@ -44,7 +44,6 @@ bh::Hub::Hub(const bh::MAC &peers, bh::AtomicState &state) noexcept
 }
 
 bh::Hub::~Hub() noexcept {
-
   (void)::esp_now_unregister_recv_cb();
   (void)::esp_now_deinit();
 
@@ -72,7 +71,8 @@ void bh::Hub::loop() noexcept {
 bh::Hub *bh::Hub::instance = nullptr;
 
 void bh::Hub::ReceivedCallback(const ::esp_now_recv_info_t *esp_now_info,
-                           const std::uint8_t *data, int data_len) noexcept {
+                               const std::uint8_t *data,
+                               int data_len) noexcept {
 
   if (instance == nullptr || esp_now_info == nullptr ||
       esp_now_info->src_addr == nullptr || data == nullptr ||

@@ -1,5 +1,13 @@
 # Zig hub firmware
 
+The Zig firmware boots in configuration mode. Pair the instruments in player
+order, then press GPIO 20 to begin serial forwarding. See the [hub guide](../../README.md#pair-instruments-and-forward-input)
+for pairing and packet layout.
+
+The current checkout has a stray `:1` before the first declaration in
+`src/ConfigHub.zig`. Zig stops there with a syntax error when building the
+pairing module.
+
 Use Zig 0.15.2. For a standalone library build, first activate ESP-IDF and
 configure the project from the repository root:
 

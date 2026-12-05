@@ -110,7 +110,8 @@ void bh::Config::loop() noexcept {
 bh::Config *bh::Config::instance = nullptr;
 
 void bh::Config::ReceivedCallback(const ::esp_now_recv_info_t *esp_now_info,
-                              const std::uint8_t *data, int data_len) noexcept {
+                                  const std::uint8_t *data,
+                                  int data_len) noexcept {
 
   if (instance == nullptr || esp_now_info == nullptr ||
       esp_now_info->src_addr == nullptr || data == nullptr ||

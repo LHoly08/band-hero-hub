@@ -13,8 +13,9 @@ namespace bh {
 
 class Config {
 public:
-  explicit Config(bh::MAC &macs, bh::AtomicState &state) noexcept;
-  ~Config() noexcept;
+  explicit Config(bh::MAC &macs, bh::AtomicState &state) noexcept
+      pre(instance == nullptr) post(instance == this);
+  ~Config() noexcept pre(instance == this);
 
   void loop() noexcept;
 
@@ -27,7 +28,7 @@ private:
   static void IRAM_ATTR ButtonPressed(void *args) noexcept {
     if (args != nullptr && bh::mode_button_debounce.accept()) {
       static_cast<bh::AtomicState *>(args)->store(bh::State::WorkingUSB,
-                                              std::memory_order_relaxed);
+                                                  std::memory_order_relaxed);
     }
   }
 

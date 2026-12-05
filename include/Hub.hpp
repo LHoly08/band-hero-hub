@@ -14,8 +14,9 @@ namespace bh {
 
 class Hub {
 public:
-  explicit Hub(const bh::MAC &peers, bh::AtomicState &state) noexcept;
-  ~Hub() noexcept;
+  explicit Hub(const bh::MAC &peers, bh::AtomicState &state) noexcept
+      pre(instance == nullptr) post(instance == this);
+  ~Hub() noexcept pre(instance == this);
   void loop() noexcept;
 
 private:
@@ -27,7 +28,7 @@ private:
   static void IRAM_ATTR ButtonPressed(void *args) noexcept {
     if (args != nullptr && bh::mode_button_debounce.accept()) {
       static_cast<bh::AtomicState *>(args)->store(bh::State::Configuring,
-                                              std::memory_order_relaxed);
+                                                  std::memory_order_relaxed);
     }
   }
 

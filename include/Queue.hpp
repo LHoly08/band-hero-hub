@@ -20,7 +20,7 @@ template <typename T, std::size_t S> class Queue {
   static_assert(std::is_trivially_copyable_v<T>);
 
 public:
-  Queue() noexcept;
+  Queue() noexcept post(m_queue != nullptr);
   ~Queue() noexcept;
 
   Queue(const Queue &) = delete;

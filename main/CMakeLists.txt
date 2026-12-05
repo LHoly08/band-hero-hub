@@ -22,6 +22,16 @@ if(IMPL STREQUAL "cpp")
         REQUIRES ${APP_REQUIRES}
     )
     target_compile_features(${COMPONENT_LIB} PRIVATE cxx_std_26)
+    set(BH_CONTRACT_SEMANTIC "enforce" CACHE STRING "GCC contract evaluation semantic")
+    set_property(CACHE BH_CONTRACT_SEMANTIC PROPERTY STRINGS enforce ignore observe quick_enforce)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE
+        BH_CONTRACT_HANDLER_ENABLED=$<NOT:$<STREQUAL:${BH_CONTRACT_SEMANTIC},ignore>>
+    )
+    target_compile_options(${COMPONENT_LIB} PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:-freflection>
+        $<$<COMPILE_LANGUAGE:CXX>:-fcontracts>
+        $<$<COMPILE_LANGUAGE:CXX>:-fcontract-evaluation-semantic=${BH_CONTRACT_SEMANTIC}>
+    )
 
 elseif(IMPL STREQUAL "zig")
 
