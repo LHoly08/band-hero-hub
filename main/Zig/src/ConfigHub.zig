@@ -1,4 +1,4 @@
-:1const eql = @import("std").mem.eql;
+const eql = @import("std").mem.eql;
 
 const Queue = @import("Queue.zig").Queue;
 const InplaceVector = @import("InplaceVector.zig").InplaceVector;
