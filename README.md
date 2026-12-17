@@ -53,10 +53,10 @@ C++ contracts use `enforce` by default. To compile out the checks, run
 Use `-DBH_CONTRACT_SEMANTIC=enforce` to restore the default. The other
 supported values are `observe` and `quick_enforce`.
 
-For the Zig build command and current syntax error, see the [Zig build notes](main/Zig/README.md).
 To select the Zig implementation, run `idf.py -DIMPL=zig build`. CMake
 builds the Zig library automatically before linking the firmware. The selection
-is remembered for subsequent `idf.py build` commands.
+is remembered for subsequent `idf.py build` commands. See the
+[Zig build notes](main/Zig/README.md) for standalone library builds and toolchain overrides.
 
 Flash the firmware and open the serial log:
 
